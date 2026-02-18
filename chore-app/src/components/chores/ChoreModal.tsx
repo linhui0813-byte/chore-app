@@ -10,7 +10,6 @@ function getDefaultForm(prefilledDate: string): ChoreFormState {
     name: '',
     description: '',
     priority: 'medium',
-    estimatedMinutes: '30',
     assigneeIds: [],
     recurrenceType: 'once',
     startDate: prefilledDate || format(new Date(), 'yyyy-MM-dd'),
@@ -24,7 +23,6 @@ function choreToForm(chore: Chore): ChoreFormState {
     name: chore.name,
     description: chore.description,
     priority: chore.priority,
-    estimatedMinutes: String(chore.estimatedMinutes),
     assigneeIds: chore.assigneeIds,
     recurrenceType: chore.recurrence.type,
     startDate: chore.recurrence.startDate,
@@ -38,7 +36,7 @@ interface Props {
   prefilledDate: string;
   members: TeamMember[];
   onSave: (data: Omit<Chore, 'id'>) => void;
-  onDelete: (id: string) => void;
+  onDelete: (id: string, mode: 'all' | 'this' | 'future') => void;
   onClose: () => void;
 }
 
@@ -78,13 +76,10 @@ export function ChoreModal({ chore, prefilledDate, members, onSave, onDelete, on
       return;
     }
 
-    const minutes = parseInt(form.estimatedMinutes, 10);
-
     onSave({
       name: form.name.trim(),
       description: form.description.trim(),
       priority: form.priority,
-      estimatedMinutes: isNaN(minutes) || minutes < 1 ? 30 : minutes,
       assigneeIds: form.assigneeIds,
       recurrence: {
         type: form.recurrenceType,
@@ -133,21 +128,47 @@ export function ChoreModal({ chore, prefilledDate, members, onSave, onDelete, on
           {chore && (
             <div>
               {confirmDelete ? (
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-red-600">Delete this chore?</span>
-                  <button
-                    onClick={() => onDelete(chore.id)}
-                    className="px-3 py-1.5 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors"
-                  >
-                    Yes, delete
-                  </button>
-                  <button
-                    onClick={() => setConfirmDelete(false)}
-                    className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-                  >
-                    Cancel
-                  </button>
-                </div>
+                chore.recurrence.type !== 'once' ? (
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-sm text-red-600 font-medium">Delete which occurrences?</span>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => onDelete(chore.id, 'this')}
+                        className="px-3 py-1.5 bg-red-600 text-white text-xs rounded-lg hover:bg-red-700 transition-colors"
+                      >
+                        Only this one
+                      </button>
+                      <button
+                        onClick={() => onDelete(chore.id, 'future')}
+                        className="px-3 py-1.5 bg-red-700 text-white text-xs rounded-lg hover:bg-red-800 transition-colors"
+                      >
+                        This &amp; all future
+                      </button>
+                      <button
+                        onClick={() => setConfirmDelete(false)}
+                        className="px-3 py-1.5 text-xs border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-red-600">Delete this chore?</span>
+                    <button
+                      onClick={() => onDelete(chore.id, 'all')}
+                      className="px-3 py-1.5 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors"
+                    >
+                      Yes, delete
+                    </button>
+                    <button
+                      onClick={() => setConfirmDelete(false)}
+                      className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                )
               ) : (
                 <button
                   onClick={() => setConfirmDelete(true)}

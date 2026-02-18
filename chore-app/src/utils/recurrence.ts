@@ -35,12 +35,15 @@ export function getChoreOccurrencesForRange(
     const { recurrence } = chore;
     const choreStart = parseISO(recurrence.startDate);
     const choreEnd = recurrence.endDate ? parseISO(recurrence.endDate) : null;
+    const exceptions = new Set(chore.exceptions ?? []);
 
     if (recurrence.type === 'once') {
       if (onOrAfter(choreStart, rangeStart) && onOrBefore(choreStart, rangeEnd)) {
         const key = recurrence.startDate;
-        if (!result.has(key)) result.set(key, []);
-        result.get(key)!.push(chore);
+        if (!exceptions.has(key)) {
+          if (!result.has(key)) result.set(key, []);
+          result.get(key)!.push(chore);
+        }
       }
     } else if (recurrence.type === 'daily') {
       for (const day of daysInRange) {
@@ -49,8 +52,10 @@ export function getChoreOccurrencesForRange(
           (choreEnd === null || onOrBefore(day, choreEnd))
         ) {
           const key = format(day, 'yyyy-MM-dd');
-          if (!result.has(key)) result.set(key, []);
-          result.get(key)!.push(chore);
+          if (!exceptions.has(key)) {
+            if (!result.has(key)) result.set(key, []);
+            result.get(key)!.push(chore);
+          }
         }
       }
     } else if (recurrence.type === 'weekly') {
@@ -62,8 +67,10 @@ export function getChoreOccurrencesForRange(
           (choreEnd === null || onOrBefore(day, choreEnd))
         ) {
           const key = format(day, 'yyyy-MM-dd');
-          if (!result.has(key)) result.set(key, []);
-          result.get(key)!.push(chore);
+          if (!exceptions.has(key)) {
+            if (!result.has(key)) result.set(key, []);
+            result.get(key)!.push(chore);
+          }
         }
       }
     }

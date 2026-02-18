@@ -12,7 +12,6 @@ export interface Chore {
   name: string;
   description: string;
   priority: Priority;
-  estimatedMinutes: number;
   assigneeIds: string[];
   recurrence: {
     type: RecurrenceType;
@@ -20,4 +19,5 @@ export interface Chore {
     endDate?: string;
     daysOfWeek?: number[]; // 0=Sun..6=Sat (weekly only)
   };
+  exceptions?: string[]; // 'YYYY-MM-DD' dates excluded from recurrence
 }

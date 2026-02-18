@@ -21,6 +21,7 @@ export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingChore, setEditingChore] = useState<Chore | null>(null);
   const [modalPrefilledDate, setModalPrefilledDate] = useState<string>('');
+  const [occurrenceDate, setOccurrenceDate] = useState<string>('');
 
   const { chores, addChore, updateChore, deleteChore } = useChores();
   const { members, addMember, removeMember } = useMembers();
@@ -36,9 +37,10 @@ export default function App() {
     setModalOpen(true);
   }
 
-  function handleOpenEditChore(chore: Chore) {
+  function handleOpenEditChore(chore: Chore, date: Date) {
     setEditingChore(chore);
     setModalPrefilledDate('');
+    setOccurrenceDate(format(date, 'yyyy-MM-dd'));
     setModalOpen(true);
   }
 
@@ -51,8 +53,8 @@ export default function App() {
     setModalOpen(false);
   }
 
-  function handleModalDelete(id: string) {
-    deleteChore(id);
+  function handleModalDelete(id: string, mode: 'all' | 'this' | 'future') {
+    deleteChore(id, mode, occurrenceDate);
     setModalOpen(false);
   }
 

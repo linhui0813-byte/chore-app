@@ -4,7 +4,6 @@ export interface ChoreFormState {
   name: string;
   description: string;
   priority: Priority;
-  estimatedMinutes: string;
   assigneeIds: string[];
   recurrenceType: RecurrenceType;
   startDate: string;
@@ -64,30 +63,18 @@ export function ChoreFormFields({ form, members, onChange }: Props) {
         />
       </div>
 
-      {/* Priority + Duration */}
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Priority</label>
-          <select
-            value={form.priority}
-            onChange={e => onChange({ priority: e.target.value as Priority })}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
-          >
-            <option value="high">High</option>
-            <option value="medium">Medium</option>
-            <option value="low">Low</option>
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Duration (min)</label>
-          <input
-            type="number"
-            min="1"
-            value={form.estimatedMinutes}
-            onChange={e => onChange({ estimatedMinutes: e.target.value })}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          />
-        </div>
+      {/* Priority */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-1">Priority</label>
+        <select
+          value={form.priority}
+          onChange={e => onChange({ priority: e.target.value as Priority })}
+          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+        >
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
       </div>
 
       {/* Assignees */}

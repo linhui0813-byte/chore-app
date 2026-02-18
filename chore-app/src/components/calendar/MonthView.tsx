@@ -20,7 +20,7 @@ interface Props {
   chores: Chore[];
   members: TeamMember[];
   onDayClick: (date: Date) => void;
-  onChoreClick: (chore: Chore) => void;
+  onChoreClick: (chore: Chore, date: Date) => void;
 }
 
 export function MonthView({ currentMonth, chores, members, onDayClick, onChoreClick }: Props) {
@@ -88,7 +88,7 @@ export function MonthView({ currentMonth, chores, members, onDayClick, onChoreCl
                     members={members}
                     onClick={e => {
                       e.stopPropagation();
-                      onChoreClick(chore);
+                      onChoreClick(chore, day);
                     }}
                   />
                 ))}

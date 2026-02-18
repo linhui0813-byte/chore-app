@@ -1,4 +1,3 @@
-import { Clock } from 'lucide-react';
 import { format } from 'date-fns';
 import type { Chore, TeamMember } from '@/types';
 import { getChoresForDate } from '@/utils/recurrence';
@@ -12,7 +11,7 @@ interface Props {
   members: TeamMember[];
   onBack: () => void;
   onAddChore: () => void;
-  onChoreClick: (chore: Chore) => void;
+  onChoreClick: (chore: Chore, date: Date) => void;
 }
 
 export function DayView({ date, chores, members, onBack, onAddChore, onChoreClick }: Props) {
@@ -52,7 +51,7 @@ export function DayView({ date, chores, members, onBack, onAddChore, onChoreClic
             return (
               <div
                 key={chore.id}
-                onClick={() => onChoreClick(chore)}
+                onClick={() => onChoreClick(chore, date)}
                 className="bg-white rounded-xl border border-gray-200 p-4 cursor-pointer hover:border-blue-300 hover:shadow-sm transition-all"
               >
                 <div className="flex items-start justify-between gap-3">
@@ -68,26 +67,19 @@ export function DayView({ date, chores, members, onBack, onAddChore, onChoreClic
                   <p className="text-sm text-gray-500 mt-1.5">{chore.description}</p>
                 )}
 
-                <div className="flex items-center justify-between mt-3">
-                  <div className="flex items-center gap-1.5 text-sm text-gray-500">
-                    <Clock size={14} />
-                    <span>{chore.estimatedMinutes} min</span>
+                {assignees.length > 0 && (
+                  <div className="flex -space-x-2 mt-3">
+                    {assignees.map(member => (
+                      <div
+                        key={member.id}
+                        className={`w-7 h-7 rounded-full ${member.color} flex items-center justify-center text-white text-xs font-semibold border-2 border-white`}
+                        title={member.name}
+                      >
+                        {member.name.charAt(0).toUpperCase()}
+                      </div>
+                    ))}
                   </div>
-
-                  {assignees.length > 0 && (
-                    <div className="flex -space-x-2">
-                      {assignees.map(member => (
-                        <div
-                          key={member.id}
-                          className={`w-7 h-7 rounded-full ${member.color} flex items-center justify-center text-white text-xs font-semibold border-2 border-white`}
-                          title={member.name}
-                        >
-                          {member.name.charAt(0).toUpperCase()}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                )}
               </div>
             );
           })}
