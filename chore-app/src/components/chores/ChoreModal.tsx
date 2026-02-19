@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { X, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import type { Chore, TeamMember } from '@/types';
@@ -46,12 +46,6 @@ export function ChoreModal({ chore, prefilledDate, members, onSave, onDelete, on
   );
   const [error, setError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
-
-  useEffect(() => {
-    setForm(chore ? choreToForm(chore) : getDefaultForm(prefilledDate));
-    setError('');
-    setConfirmDelete(false);
-  }, [chore, prefilledDate]);
 
   function handleChange(patch: Partial<ChoreFormState>) {
     setForm(prev => ({ ...prev, ...patch }));
